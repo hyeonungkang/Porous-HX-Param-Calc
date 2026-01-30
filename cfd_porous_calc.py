@@ -103,7 +103,7 @@ class AnnularFinGeometry:
     Fs: float      # 핀 간격 (Fin Spacing) [m]
     hf: float      # 핀 높이 [m]
     pitch_ratio: float = 1.0  # s1/s2 비율
-    N: int = 4     # 튜브 열 수
+    N: int = 7     # 튜브 열 수
 
     def __post_init__(self):
         """종속 파라미터 계산"""
@@ -168,7 +168,7 @@ def nir_friction_factor(Re_Dc: float, s1_Dc: float, area_ratio: float) -> float:
     """
     Nir (1991) 마찰계수 상관식
 
-    f_N = 1.1 × Re^(-0.25) × (S1/Dc)^(-0.4) × (A_tot/A_bare)^(0.15)
+    f_N = 1.1 × Re^(-0.25) × (S1/Dc)^(0.6) × (A_tot/A_bare)^(0.15)
 
     Parameters:
         Re_Dc: 튜브 외경 기준 Reynolds 수 (v_max 기반)
@@ -183,7 +183,7 @@ def nir_friction_factor(Re_Dc: float, s1_Dc: float, area_ratio: float) -> float:
         - Staggered 배열
     """
     term1 = 1.1 * (Re_Dc ** -0.25)
-    term2 = (s1_Dc) ** -0.4
+    term2 = (s1_Dc) ** 0.6
     term3 = (area_ratio) ** 0.15
 
     f_N = term1 * term2 * term3
@@ -369,7 +369,7 @@ def calculate_porous_parameters(
     delta_f_mm: float = 0.5,# 핀 두께 [mm]
     s1_mm: float = 55.333,  # 횡방향 피치 [mm]
     pitch_ratio: float = 1.0,# s1/s2 비율
-    N: int = 4,             # 튜브 열 수
+    N: int = 7,             # 튜브 열 수
     v_range: Tuple[float, float] = (0.5, 3.5),  # 피팅 속도 범위
     n_points: int = 50      # 피팅 점 개수
 ) -> Dict:
@@ -638,7 +638,7 @@ def save_results_to_txt(result: Dict, save_path: str = None):
 
         f.write("[KEY EQUATIONS]\n")
         f.write("  Nir (1991) Friction Factor:\n")
-        f.write("    f_N = 1.1 × Re^(-0.25) × (S1/Dc)^(-0.4) × (Atot/Abare)^(0.15)\n\n")
+        f.write("    f_N = 1.1 × Re^(-0.25) × (S1/Dc)^(0.6) × (Atot/Abare)^(0.15)\n\n")
         f.write("  Pressure Drop:\n")
         f.write("    ΔP = N × f_N × (ρ × v_max²) / 2\n\n")
         f.write("  Darcy-Forchheimer Equation:\n")

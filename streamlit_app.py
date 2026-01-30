@@ -169,7 +169,7 @@ with st.sidebar.expander("Tube and Pitch Parameters"):
 
     N = st.number_input(
         "Number of Tube Rows (N)",
-        min_value=1, max_value=50, value=4, step=1,
+        min_value=1, max_value=50, value=7, step=1,
         help="Typical: 1-20 rows"
     )
 
@@ -224,7 +224,7 @@ if 'result' in st.session_state:
     # Key Equations Section
     with st.expander("📐 **Key Equations**", expanded=False):
         st.markdown("### Nir (1991) Friction Factor Correlation")
-        st.latex(r"f_N = 1.1 \times Re_{Dc}^{-0.25} \times \left(\frac{S_1}{D_c}\right)^{-0.4} \times \left(\frac{A_{total}}{A_{bare}}\right)^{0.15}")
+        st.latex(r"f_N = 1.1 \times Re_{Dc}^{-0.25} \times \left(\frac{S_1}{D_c}\right)^{0.6} \times \left(\frac{A_{total}}{A_{bare}}\right)^{0.15}")
 
         st.markdown("### Pressure Drop Calculation")
         st.latex(r"\Delta P = N \times f_N \times \frac{\rho \times v_{max}^2}{2}")

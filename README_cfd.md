@@ -30,9 +30,9 @@ python cfd_porous_calc.py
 ============================================================
   ★★★ CFD Porous Media 입력값 (핵심 출력) ★★★
 ============================================================
-  점성 저항 (1/K)     : 6.5900e+04  [1/m²]
-  관성 저항 (C2)      : 5.3700  [1/m]
-  투과도 (K)          : 2.7100e-10  [m²]
+  점성 저항 (1/K)     : 2.6235e+05  [1/m²]
+  관성 저항 (C2)      : 10.6369  [1/m]
+  투과도 (K)          : 3.8118e-06  [m²]
 ============================================================
 ```
 
@@ -44,10 +44,10 @@ python cfd_porous_calc.py
 ====================================================================================================
   Fs   hf |       ε       σ     AR |   1/K [1/m²]  C2 [1/m] |  ΔP [Pa]  h [W/m²K]
 ----------------------------------------------------------------------------------------------------
-   2    4 |  0.8000  0.4778   4.80 |   7.3300e+04     5.9700 |     16.52     103.45
-   4    4 |  0.8889  0.5502   3.11 |   6.5900e+04     5.3700 |     11.95      94.82
-   6    4 |  0.9231  0.5923   2.46 |   6.2600e+04     5.1100 |     10.20      89.63
-   8    4 |  0.9412  0.6204   2.12 |   6.0700e+04     4.9500 |      9.19      86.05
+   2    4 |  0.8000  0.5373   4.80 |   2.9180e+05    11.8311 |      8.97      48.80
+   4    4 |  0.8889  0.5502   3.11 |   2.6235e+05    10.6369 |      8.07      59.66
+   6    4 |  0.9231  0.5551   2.46 |   2.4936e+05    10.1102 |      7.67      67.32
+   8    4 |  0.9412  0.5578   2.12 |   2.4179e+05     9.8035 |      7.44      73.42
 ====================================================================================================
 ```
 
@@ -63,16 +63,16 @@ python cfd_porous_calc.py
 
 2. **Viscous Resistance (1/m²)**
    ```
-   Direction-1 (유동 방향):  6.59e+04  [계산값]
-   Direction-2 (횡방향):     6.59e+07  [계산값 × 1000]
-   Direction-3 (횡방향):     6.59e+07  [계산값 × 1000]
+   Direction-1 (유동 방향):  2.62e+05  [계산값]
+   Direction-2 (횡방향):     2.62e+08  [계산값 × 1000]
+   Direction-3 (횡방향):     2.62e+08  [계산값 × 1000]
    ```
 
 3. **Inertial Resistance (1/m)**
    ```
-   Direction-1 (유동 방향):  5.37
-   Direction-2 (횡방향):     5370
-   Direction-3 (횡방향):     5370
+   Direction-1 (유동 방향):  10.64
+   Direction-2 (횡방향):     10640
+   Direction-3 (횡방향):     10640
    ```
 
 4. **Porosity**
@@ -84,9 +84,9 @@ python cfd_porous_calc.py
 
 1. **Non-Equilibrium Thermal Model** 활성화
 
-2. **Surface Area Density (a_fs)**: `698.85` [1/m]
+2. **Surface Area Density (a_fs)**: `666.67` [1/m]
 
-3. **Fluid Solid Heat Transfer Coefficient (h_fs)**: `94.82` [W/(m²·K)]
+3. **Fluid Solid Heat Transfer Coefficient (h_fs)**: `59.66` [W/(m²·K)]
 
 ---
 
@@ -96,10 +96,10 @@ python cfd_porous_calc.py
 
 2. **Permeability (K)**:
    ```
-   K = 1 / (1/K) = 1 / 6.59e+04 = 1.52e-05 [m²]
+   K = 1 / (1/K) = 1 / 2.62e+05 = 3.81e-06 [m²]
    ```
 
-3. **Forchheimer Coefficient (C2)**: `5.37` [1/m]
+3. **Forchheimer Coefficient (C2)**: `10.64` [1/m]
 
 ---
 
@@ -107,9 +107,9 @@ python cfd_porous_calc.py
 
 1. **Porous Media Flow** → **Darcy-Forchheimer**
 
-2. **Permeability (κ)**: `1.52e-05` [m²]
+2. **Permeability (κ)**: `3.81e-06` [m²]
 
-3. **Forchheimer Coefficient (β)**: `5.37` [1/m]
+3. **Forchheimer Coefficient (β)**: `10.64` [1/m]
 
 ---
 
@@ -148,7 +148,7 @@ result = calculate_porous_parameters(
     delta_f_mm=0.5,      # 핀 두께 [mm] (선택사항)
     s1_mm=55.333,        # 횡방향 피치 [mm] (선택사항)
     pitch_ratio=1.0,     # s1/s2 비율 (선택사항)
-    N=4                  # 튜브 열 수 (선택사항)
+    N=7                  # 튜브 열 수 (선택사항)
 )
 
 # 결과 출력
@@ -182,17 +182,17 @@ print(f"h_fs = {result['design_point']['h_fs_W_m2K']:.2f} [W/(m²·K)]")
         'epsilon': 0.8889,      # 공극률
         'sigma': 0.5502,        # 최소유동면적비
         'area_ratio': 3.11,     # 면적비 (AR)
-        'a_fs': 698.85          # 비표면적 [1/m]
+        'a_fs': 666.67          # 비표면적 [1/m]
     },
     'porous': {
-        'inv_K': 6.59e+04,      # 점성 저항 [1/m²]  ← CFD 입력
-        'C2': 5.37,             # 관성 저항 [1/m]   ← CFD 입력
-        'K': 2.71e-10           # 투과도 [m²]
+        'inv_K': 2.62e+05,      # 점성 저항 [1/m²]  ← CFD 입력
+        'C2': 10.64,            # 관성 저항 [1/m]   ← CFD 입력
+        'K': 3.81e-06           # 투과도 [m²]
     },
     'design_point': {
         'Re_Dc': 6039,          # Reynolds 수
-        'dP_total_Pa': 11.95,   # 총 압력강하 [Pa]
-        'h_fs_W_m2K': 94.82     # 열전달 계수 [W/(m²·K)]  ← CFD 입력
+        'dP_total_Pa': 14.12,   # 총 압력강하 [Pa]
+        'h_fs_W_m2K': 59.66     # 열전달 계수 [W/(m²·K)]  ← CFD 입력
     }
 }
 ```
@@ -218,7 +218,7 @@ print(f"h_fs = {result['design_point']['h_fs_W_m2K']:.2f} [W/(m²·K)]")
 
 ### 압력강하 (Nir, 1991)
 
-$$f_N = 1.1 \cdot Re_{D_c}^{-0.25} \cdot \left(\frac{S_1}{D_c}\right)^{-0.4} \cdot AR^{0.15}$$
+$$f_N = 1.1 \cdot Re_{D_c}^{-0.25} \cdot \left(\frac{S_1}{D_c}\right)^{0.6} \cdot AR^{0.15}$$
 
 - **적용 범위:** Staggered Annular Finned Tube Banks
 - **Reynolds 수:** 300 ~ 10,000 (수력직경 기준)
